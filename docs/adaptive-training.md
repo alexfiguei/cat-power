@@ -42,3 +42,7 @@ The APK includes dated editions for 14 and 21 November, reusing existing illustr
 ## Editions reviewed 21 November 2026
 
 Verified the existing 21 November edition and appended 28 November once. The next edition selects A1 converging machine row, B0 bilateral leg press and C0 flat machine chest press from the existing illustrated catalogue. It retains A0, A2 and B3 references, slot prescriptions and the current recovery/deload rules. The Plan summary now derives its latest prepared date from the edition list. Tests cover all three dates, the 27/28 November boundary, next-week preview isolation and reference retention.
+
+## Editions reviewed 5 December 2026
+
+Added 5 December and 12 December once, reusing photographed catalogue IDs. The current edition uses chest-supported row, close-stance leg press and incline chest press. The next uses high leverage row, bilateral leg press and decline chest press. A0, A2 and B3 remain reference exercises. Slot sets, repetitions, rest, reduced-volume rules, entered drafts and historical IDs are retained. Regression checks cover both editions, date boundaries, next-week previews and unchanged reference movements.

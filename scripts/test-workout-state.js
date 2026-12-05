@@ -451,7 +451,7 @@ function workout(id = 'strength', overrides = {}) {
   console.log('PASS: final-set timer stop, reduced-volume plans, undo/save cleanup; permission refresh/re-request, HR fallback, persistent empty/error guidance; exact imported summary and separate active/total calories.');
   const originalNow=now;
   const snapshots=[];
-  for(const date of ['2026-11-14','2026-11-21','2026-11-28']){
+  for(const date of ['2026-11-14','2026-11-21','2026-11-28','2026-12-05','2026-12-12']){
     now=Date.parse(date+'T12:00:00Z');
     const edition=app();
     edition.read("S.start='2026-10-20';S.drafts={}");
@@ -501,6 +501,26 @@ function workout(id = 'strength', overrides = {}) {
   assert.deepEqual(editions.map(e=>e.date),editions.map(e=>e.date).sort());
   assert.equal(nextEdition.read("hypertrophyEdition('2026-11-27').date"),'2026-11-21');
   assert.equal(nextEdition.read("hypertrophyEdition('2026-11-28').date"),'2026-11-28');
+  for(const i of [3,4]){
+    for(const [code,slot] of [[0,0],[0,2],[1,3]])
+      assert.equal(snapshots[i][code][slot].id,snapshots[2][code][slot].id);
+  }
+  assert.equal(snapshots[3][0][1].id,'remada_peito');
+  assert.equal(snapshots[3][1][0].id,'prensa_pes_proximos');
+  assert.equal(snapshots[3][2][0].id,'chest_press_incl');
+  assert.equal(snapshots[4][0][1].id,'remada_alta_alavanca');
+  assert.equal(snapshots[4][1][0].id,'leg_press');
+  assert.equal(snapshots[4][2][0].id,'press_declinado_maq');
+  now=Date.parse('2026-12-05T12:00:00Z');
+  const december=app();
+  december.read("S.start='2026-10-20';S.drafts={}");
+  const decemberState=december.read('JSON.stringify(S)');
+  for(const [code,slot,id] of [['A',1,'remada_alta_alavanca'],['B',0,'leg_press'],['C',0,'press_declinado_maq']])
+    assert.equal(december.read(`exList('${code}',trainingWeekIndex()+1)[${slot}].id`),id);
+  assert.equal(december.read('JSON.stringify(S)'),decemberState);
+  assert.equal(december.read("hypertrophyEdition('2026-12-04').date"),'2026-11-28');
+  assert.equal(december.read("hypertrophyEdition('2026-12-11').date"),'2026-12-05');
+  assert.equal(december.read("hypertrophyEdition('2026-12-12').date"),'2026-12-12');
   now=originalNow;
   console.log('PASS: weekly variant schedules, cycle rollover and deload, read-only future previews, upgrade/draft preservation, separate variant loads, legacy exposure blocks, effort/recovery persistence, no load increases at failure/pain, evolution reporting, nutrition data/adherence/cooldown/bounds.');
   console.log('PASS: workout persistence, monthly imports, chronological next-workout rotation and classification, exercise image association/zoom, exact duration, separate calories, actual HR graph/scrubbing, dense-sample peak preservation and error handling. Health Connect responses are mocked.');
