@@ -46,3 +46,7 @@ Verified the existing 21 November edition and appended 28 November once. The nex
 ## Editions reviewed 5 December 2026
 
 Added 5 December and 12 December once, reusing photographed catalogue IDs. The current edition uses chest-supported row, close-stance leg press and incline chest press. The next uses high leverage row, bilateral leg press and decline chest press. A0, A2 and B3 remain reference exercises. Slot sets, repetitions, rest, reduced-volume rules, entered drafts and historical IDs are retained. Regression checks cover both editions, date boundaries, next-week previews and unchanged reference movements.
+
+## Editions reviewed 12 December 2026
+
+Verified the existing 12 December edition without replacing it. Appended 19 December once: A1 converging machine row (4×8–10, 120 s), B0 Smith squat (4×8–12, 150 s), C0 flat machine chest press (3×10–12, 120 s). Reuses the existing real photographs and PT-PT cues; no catalogue variants were duplicated. A0, A2 and B3 references, A/B/C/D sequence, history, entered drafts and recovery/deload rules remain unchanged. Regression checks cover both dates, prescriptions, the 18/19 December boundary, next-week preview isolation, reference retention and catalogue ID uniqueness.
