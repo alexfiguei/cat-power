@@ -451,7 +451,7 @@ function workout(id = 'strength', overrides = {}) {
   console.log('PASS: final-set timer stop, reduced-volume plans, undo/save cleanup; permission refresh/re-request, HR fallback, persistent empty/error guidance; exact imported summary and separate active/total calories.');
   const originalNow=now;
   const snapshots=[];
-  for(const date of ['2026-11-14','2026-11-21','2026-11-28','2026-12-05','2026-12-12','2026-12-19']){
+  for(const date of ['2026-11-14','2026-11-21','2026-11-28','2026-12-05','2026-12-12','2026-12-19','2026-12-26','2027-01-02']){
     now=Date.parse(date+'T12:00:00Z');
     const edition=app();
     edition.read("S.start='2026-10-20';S.drafts={}");
@@ -501,7 +501,7 @@ function workout(id = 'strength', overrides = {}) {
   assert.deepEqual(editions.map(e=>e.date),editions.map(e=>e.date).sort());
   assert.equal(nextEdition.read("hypertrophyEdition('2026-11-27').date"),'2026-11-21');
   assert.equal(nextEdition.read("hypertrophyEdition('2026-11-28').date"),'2026-11-28');
-  for(const i of [3,4,5]){
+  for(const i of [3,4,5,6,7]){
     for(const [code,slot] of [[0,0],[0,2],[1,3]])
       assert.equal(snapshots[i][code][slot].id,snapshots[2][code][slot].id);
   }
@@ -524,7 +524,7 @@ function workout(id = 'strength', overrides = {}) {
   assert.equal(snapshots[5][0][1].id,'remada_maq');
   assert.equal(snapshots[5][1][0].id,'smith_squat');
   assert.equal(snapshots[5][2][0].id,'chest_press');
-  for(const i of [4,5])for(const [code,slot,sets,reps,rest] of [[0,1,4,[8,10],120],[1,0,4,[8,12],150],[2,0,3,[10,12],120]]){
+  for(const i of [4,5,6,7])for(const [code,slot,sets,reps,rest] of [[0,1,4,[8,10],120],[1,0,4,[8,12],150],[2,0,3,[10,12],120]]){
     const ex=snapshots[i][code][slot];
     assert.deepEqual([ex.sets,ex.reps,ex.rest],[sets,reps,rest]);
   }
@@ -540,6 +540,22 @@ function workout(id = 'strength', overrides = {}) {
   for(const code of ['A','B','C','D']){
     const ids=JSON.parse(upcoming.read(`JSON.stringify(allVar('${code}').map(e=>e.id))`));
     assert.equal(new Set(ids).size,ids.length);
+  }
+  for(const [i,ids] of [[6,['remada_cabo','leg_press_uni','sup_neutro']],[7,['remada_peito','leg_press','chest_press_incl']]])
+    assert.deepEqual([snapshots[i][0][1].id,snapshots[i][1][0].id,snapshots[i][2][0].id],ids);
+  for(const [today,next,ids] of [
+    ['2026-12-19','2026-12-26',['remada_cabo','leg_press_uni','sup_neutro']],
+    ['2026-12-26','2027-01-02',['remada_peito','leg_press','chest_press_incl']]
+  ]){
+    now=Date.parse(today+'T12:00:00Z');
+    const preview=app();preview.read("S.start='2026-10-20';S.drafts={}");
+    const state=preview.read('JSON.stringify(S)');
+    for(const [i,code,slot] of [[0,'A',1],[1,'B',0],[2,'C',0]])
+      assert.equal(preview.read(`exList('${code}',trainingWeekIndex()+1)[${slot}].id`),ids[i]);
+    assert.equal(preview.read('JSON.stringify(S)'),state);
+    const eve=new Date(Date.parse(next)-864e5).toISOString().slice(0,10);
+    assert.equal(preview.read(`hypertrophyEdition('${eve}').date`),today);
+    assert.equal(preview.read(`hypertrophyEdition('${next}').date`),next);
   }
   now=originalNow;
   console.log('PASS: weekly variant schedules, cycle rollover and deload, read-only future previews, upgrade/draft preservation, separate variant loads, legacy exposure blocks, effort/recovery persistence, no load increases at failure/pain, evolution reporting, nutrition data/adherence/cooldown/bounds.');

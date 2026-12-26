@@ -50,3 +50,7 @@ Added 5 December and 12 December once, reusing photographed catalogue IDs. The c
 ## Editions reviewed 12 December 2026
 
 Verified the existing 12 December edition without replacing it. Appended 19 December once: A1 converging machine row (4×8–10, 120 s), B0 Smith squat (4×8–12, 150 s), C0 flat machine chest press (3×10–12, 120 s). Reuses the existing real photographs and PT-PT cues; no catalogue variants were duplicated. A0, A2 and B3 references, A/B/C/D sequence, history, entered drafts and recovery/deload rules remain unchanged. Regression checks cover both dates, prescriptions, the 18/19 December boundary, next-week preview isolation, reference retention and catalogue ID uniqueness.
+
+## Editions reviewed 26 December 2026
+
+Appended the missing 26 December and 2 January editions once. 26 December selects seated cable row, unilateral leg press and neutral-grip dumbbell press; 2 January selects chest-supported row, bilateral leg press and incline machine chest press. Existing real photographs, PT-PT cues, slot prescriptions (A1 4×8–10/120 s, B0 4×8–12/150 s, C0 3×10–12/120 s), reference exercises and recovery/deload rules are retained. No catalogue IDs or previous editions were replaced. Tests cover both editions, year-boundary activation, future preview isolation, references, prescriptions, photographs and entered drafts, alongside the existing history/sequence regressions.
