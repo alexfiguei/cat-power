@@ -54,3 +54,7 @@ Verified the existing 12 December edition without replacing it. Appended 19 Dece
 ## Editions reviewed 26 December 2026
 
 Appended the missing 26 December and 2 January editions once. 26 December selects seated cable row, unilateral leg press and neutral-grip dumbbell press; 2 January selects chest-supported row, bilateral leg press and incline machine chest press. Existing real photographs, PT-PT cues, slot prescriptions (A1 4×8–10/120 s, B0 4×8–12/150 s, C0 3×10–12/120 s), reference exercises and recovery/deload rules are retained. No catalogue IDs or previous editions were replaced. Tests cover both editions, year-boundary activation, future preview isolation, references, prescriptions, photographs and entered drafts, alongside the existing history/sequence regressions.
+
+## Editions reviewed 2 January 2027
+
+Verified and retained 2 January; appended 9 January once. Next week's A1 seated cable row (4×8–10, 120 s), B0 Smith squat (4×8–12, 150 s) and C0 decline machine press (3×10–12, 120 s) reuse the photographed catalogue and PT-PT instructions. Reference movements A0/A2/B3, sequence, history, entered drafts and recovery/deload rules remain intact. Extended the existing edition checks for prescriptions, references, photographs, date boundaries and read-only next-week previews.

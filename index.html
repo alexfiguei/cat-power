@@ -550,7 +550,8 @@ const HYPERTROPHY_EDITIONS=[
  {date:'2026-12-12',choices:{A:{0:'sup_incl_maq',1:'remada_alta_alavanca',2:'puxada'},B:{0:'leg_press',3:'leg_curl_s'},C:{0:'press_declinado_maq'}}},
  {date:'2026-12-19',choices:{A:{0:'sup_incl_maq',1:'remada_maq',2:'puxada'},B:{0:'smith_squat',3:'leg_curl_s'},C:{0:'chest_press'}}},
  {date:'2026-12-26',choices:{A:{0:'sup_incl_maq',1:'remada_cabo',2:'puxada'},B:{0:'leg_press_uni',3:'leg_curl_s'},C:{0:'sup_neutro'}}},
- {date:'2027-01-02',choices:{A:{0:'sup_incl_maq',1:'remada_peito',2:'puxada'},B:{0:'leg_press',3:'leg_curl_s'},C:{0:'chest_press_incl'}}}
+ {date:'2027-01-02',choices:{A:{0:'sup_incl_maq',1:'remada_peito',2:'puxada'},B:{0:'leg_press',3:'leg_curl_s'},C:{0:'chest_press_incl'}}},
+ {date:'2027-01-09',choices:{A:{0:'sup_incl_maq',1:'remada_cabo',2:'puxada'},B:{0:'smith_squat',3:'leg_curl_s'},C:{0:'press_declinado_maq'}}}
 ];
 function hypertrophyEdition(date){
  return HYPERTROPHY_EDITIONS.filter(e=>e.date<=date).at(-1)||null;
